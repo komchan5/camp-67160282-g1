@@ -1,20 +1,7 @@
-<!Doctype html>
-<html>
-    <head>
-        <title>ส่วนหัวของ html</title>
-        <link rel="stylesheet" href="css/bootstrap.css">
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Sarabun:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800&display=swap" rel="stylesheet">
-        <style>
-            body {
-                font-family: "Sarabun", sans-serif;
-            }
-        </style>
-    </head>
-    <body>
-        <div class="container mt-4">
-            <h1>Workshop #HTML - FORM</h1>
+@extends('template.default')
+@section('title', 'Workshop form')
+@section('content')
+<h1>Workshop #HTML form</h1>
             <form>
                 <div class="row mt-3">
                     <div class="col-sm-12 col-md-4">
@@ -22,8 +9,12 @@
                     </div>
                     <div class="col">
                         <input id="fname" class="form-control">
-                    </div>
+                    </div class="valid-feedback">
                 </div>
+                    </div class="invalid-feedback">
+                </div>
+            </div>
+        </div>
                 <div class="row mt-3">
                     <div class="col-sm-12 col-md-4">
                         <label for="lname">สกุล</label>
@@ -107,12 +98,43 @@
                 <div class="row mt-4 mb-5">
                     <div class="col-sm-12 col-md-4"></div>
                     <div class="col">
-                        <button type="reset" class="btn btn-light border">ยกเลิก</button>
-                        <button type="submit" class="btn btn-success">บันทึก</button>
+                        <button type="reset" class="btn btn-light border">reset</button>
+                        <button type="submit" class="btn btn-success">submit</button>
                     </div>
                 </div>
 
             </form>
-        </div>
-    </body>   
-</html>
+@endsection
+
+@push('scripts')
+    <script>
+        let clickMe = function(){
+            let fname = document.getElementById('fname')
+            //fname.value = "form Click"
+            //console.log(fname.value)
+            if(fname.value = ""){
+                fname.classList.remove('is-invalid')
+                fname.classList.add('is-valid')
+            }else {
+                fname.classList.remove('is-invalid')
+                fname.classList.add('is-valid')
+            }
+        }
+
+        let myfunc = (callback)=>{
+            callback("In callback")
+        }
+
+        callMe = (parum) => {
+            console.log(parum)
+        }
+
+        myfunc(callMe)
+        let myvar1 = 1
+        let myvar2 = "1"
+        myvar2 = parseInt(myvar2)
+
+        console.log(myvar1 + myvar1 + "\n\n\ntest")
+        console.log(1 == 1)
+    </script>
+@endpush
